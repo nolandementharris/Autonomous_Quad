@@ -1,0 +1,31 @@
+# Build output
+build/
+out/
+CMakeUserPresets.json
+compile_commands.json
+.cache/
+
+# Compiled artifacts
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.a
+*.lib
+
+# Logs and generated data (simulation output, flight logs)
+*.log
+*.csv
+
+# Editors: keep shared config, ignore per-machine files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.vs/
+.idea/
+
+# OS junk
+Thumbs.db
+.DS_Store
