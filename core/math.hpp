@@ -1,6 +1,4 @@
-#ifndef QUAD_CORE_MATH_HPP
-#define QUAD_CORE_MATH_HPP
-
+#pragma once
 /// @file core/math.hpp
 /// @brief Fixed-size vector and quaternion math for the flight core.
 ///
@@ -11,7 +9,7 @@
 ///   Quaternions: Hamilton convention, stored (w, x, y, z).
 ///                A unit quaternion q rotates vectors body -> world.
 ///   Euler:       ZYX (yaw, then pitch, then roll), radians.
-/// Dependencies: standard library only.
+/// Dependencies: cmath, limits
 /// Constraints: no heap allocation, no exceptions, no I/O, no clock access.
 
 #include <cmath>
@@ -22,8 +20,6 @@ namespace quad {
 // ---------------------------------------------------------------- constants
 inline constexpr double kPi = 3.14159265358979323846;  ///< pi
 inline constexpr double kTwoPi = 2.0 * kPi;            ///< 2*pi
-/// Gravity magnitude. The simulator and the estimator must both use this value.
-inline constexpr double kGravity = 9.81;  ///< m/s^2
 
 // -------------------------------------------------------------------- types
 /// 3-component vector. The frame is not part of the type: name variables
@@ -127,6 +123,7 @@ constexpr Vec3& operator/=(Vec3& a, double s) noexcept { return a = a / s; }
 [[nodiscard]] inline double norm(Quat q) noexcept {
   return std::sqrt(q.w * q.w + q.x * q.x + q.y * q.y + q.z * q.z);
 }
+
 /// Unit quaternion. Returns identity if |q| <= epsilon (never NaN).
 [[nodiscard]] inline Quat normalized(Quat q) noexcept {
   const double n = norm(q);
@@ -136,6 +133,7 @@ constexpr Vec3& operator/=(Vec3& a, double s) noexcept { return a = a / s; }
   const double inv_n = 1.0 / n;
   return {q.w * inv_n, q.x * inv_n, q.y * inv_n, q.z * inv_n};
 }
+
 [[nodiscard]] inline bool isFinite(Quat q) noexcept {
   return std::isfinite(q.w) && std::isfinite(q.x) && std::isfinite(q.y) && std::isfinite(q.z);
 }
@@ -146,6 +144,7 @@ constexpr Vec3& operator/=(Vec3& a, double s) noexcept { return a = a / s; }
   const Vec3 t = 2.0 * cross(u, v);
   return v + (q.w * t) + cross(u, t);
 }
+
 /// Rotate a vector from world frame to body frame. q must be a unit quaternion.
 [[nodiscard]] constexpr Vec3 rotateInverse(Quat q, Vec3 v) noexcept {
   return rotate(conjugate(q), v);
@@ -235,4 +234,3 @@ constexpr Vec3& operator/=(Vec3& a, double s) noexcept { return a = a / s; }
 }
 
 }  // namespace quad
-#endif  // QUAD_CORE_MATH_HPP
