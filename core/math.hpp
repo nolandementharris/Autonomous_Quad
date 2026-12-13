@@ -12,8 +12,6 @@
 #include <cstdint>
 #include <limits>
 
-#include "core/math.hpp"  // project headers come after standard headers
-
 namespace quad {
 
 // ---------------------------------------------------------------- constants
