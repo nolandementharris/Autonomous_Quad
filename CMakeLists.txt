@@ -29,11 +29,11 @@ else()
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
+# --- Core Directories ---
+add_subdirectory(core)
+
 # --- Tests ---
 if(QUAD_BUILD_TESTS)
   enable_testing()
   add_subdirectory(tests)
 endif()
-
-# --- Core Directories ---
-add_subdirectory(core)
